@@ -45,7 +45,7 @@ unsigned int set_port_baudrate(unsigned int baud, int port_fd)
 
 #elif defined(HAVE_LINUX_TERMIOS_H)
 
-#include <linux/termios.h>
+#include <asm/termbits.h>
 #include <sys/ioctl.h>
 #include <sys/types.h>
 
