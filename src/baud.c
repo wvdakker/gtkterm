@@ -83,7 +83,7 @@ unsigned int set_port_baudrate(unsigned int baud, int port_fd)
 	CHK(ioctl(port_fd, TCSETS2, &tio));
 	CHK(ioctl(port_fd, TCGETS2, &tio));
 
-	CHK((tio.c_cflag & CBAUD) ==  BOTHER);
+	CHK((tio.c_cflag & CBAUD) !=  BOTHER);
 	return tio.c_ospeed;
 }
 

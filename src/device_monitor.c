@@ -110,9 +110,13 @@ extern void device_monitor_start(void)
 	udev_client = g_udev_client_new(subsystems);
 
 	if (g_udev_client_query_by_device_file(udev_client, config.port) == NULL) {
-		device_monitor_status(false);
+    /* Preserve valid open ports not registered with udev,
+     * such as pseudo-terminals. */
+    if (serial_port_fd == -1) {
+        device_monitor_status(false);
+    }
 	} else {
-		device_monitor_status(true);
+		    device_monitor_status(true);
 	}
 
 	/* Monitor device */

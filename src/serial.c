@@ -377,7 +377,7 @@ int lis_sig(void)
 			/* Ignore EINVAL, as some serial ports
 			genuinely lack these lines */
 			/* Thanks to Elie De Brauwer on ubuntu launchpad */
-			if (errno != EINVAL)
+			if (errno != EINVAL && errno != ENOTTY)
 			{
 				i18n_perror(_("Control signals read lis_sig"));
 				Close_port();

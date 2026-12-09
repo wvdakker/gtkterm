@@ -49,4 +49,9 @@ config = declare_dependency(include_directories : include_directories('.'))
 
 subdir('data')
 subdir('src')
+
+if host_machine.system() == 'linux'
+  subdir('tests')
+endif
+
 subdir('po')
