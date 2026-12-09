@@ -12,6 +12,17 @@ The changes address three issues:
 
 The reported results were obtained with additional local Ubuntu 20.04 build compatibility fixes that are excluded from the proposed PR.
 
+An additional test environment was used to investigate whether the build compatibility issues were specific to Ubuntu 20.04:
+- Ubuntu 24.04.5 LTS (Docker container)
+- GCC 13.3.0
+- GLib 2.80.0
+- GTK 3.24.41
+- Meson 1.3.2
+The existing Linux header conflict was reproduced on Ubuntu 24.04 and resolved by replacing linux/termios.h with asm/termbits.h.
+
+Following this change, compilation and automated regression testing completed successfully.
+
+
 ## Automated regression tests
 
 The automated tests in `tests.c` use the GLib testing framework and exercise the production baud rate configuration function using pseudo-terminals created with `openpty()`.
